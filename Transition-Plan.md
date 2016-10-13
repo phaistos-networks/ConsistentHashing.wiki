@@ -67,3 +67,6 @@ Thanks to @justinsheehy and @tsantero for the insight.
 ### Cassandra
 Cassandra does not have a notion of a transition plan, but it does keep track of pending segments, which are computed on every cluster node, and coordinators forwards write to them if needed. Because it doesn't support transition plans, you potentially lose a lot of benefits and the time to transition and resources required can be too great. It also relies to gossip dissemination time - but there doesn't appear to be any system in place that can verify dissemination success so arbitrary wait time is used instead.  
 Thanks to @rustyrazorblade for the insight.
+
+## Ideas and strategies
+This [Cassandra JIRA](https://issues.apache.org/jira/browse/CASSANDRA-8494) by @rustyrazorblade describes a potential problem with large nodes, and proposes a clever and pragmatic solution to it.
