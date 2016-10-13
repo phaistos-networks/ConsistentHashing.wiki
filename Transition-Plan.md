@@ -15,7 +15,7 @@ D: from [135, 155] to [135]
 ```
 
 - Node A is going to leave the ring (it will have no tokens after the transition is completed).  
-- Conversely, node B (which wasn't participating in the cluster) is joining the ring — after the transition it will have two nodes in the ring.  
+- Conversely, node B (which wasn't participating in the cluster) is joining the ring — after the transition it will have two tokens in the ring.  
 - Node C will release token 55 and will acquire two new tokens, 170 and 250. 
 - Node D will acquire release one token, 155 and will  have one token in the final ring.
 
