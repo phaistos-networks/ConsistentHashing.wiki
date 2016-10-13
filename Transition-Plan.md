@@ -4,7 +4,7 @@ It’s useful to think of ring topology updates as transition plans. A plan is f
 
 This can involve 1 or many different notes. For each of those nodes, the list of tokens they will own in the final ring is specified. This can be an empty list of tokens if you wish to remove that node from the final ring. It can also be a list of new tokens, if a node is joining the ring or is perhaps upgraded and can take more work so it can serve more ring segments, it can be a list that includes all current tokens except a few (because the node has been downgraded). You get the idea.
 
-For example, suppose you want to transition from the current ring, and the transition involves 4 of nodes, A, B, C, and D
+For example, suppose you want to transition from the current ring, and the transition involves 4 of nodes, A, B, C, and D:
 
 ```
 A: from [10, 20, 50] to []
