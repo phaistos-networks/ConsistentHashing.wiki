@@ -54,3 +54,16 @@ You are done.
 ### Considerations
 1. You should only allow for a single active plan at a time. You may want to queue plans to be executed after the current plan is complete. This is consistent with Riak’s semantics
 2. Instead of disseminating the project plan from the node that coordinates the transition, you can instead rely on cluster nodes to also compute the plan themselves (which is what Cassandra does), as a reaction to gossip messages. This is not optimal though.
+
+
+## Some implementations specifics
+### RIAK
+Riak supports on-demand resizing by arbitrary factors based transition plans. Transition plans can include different type of operations. Multiple resize operations can be issued and are queued and executed one after the other, and you can cancel any pending transition plans.  
+It will do a best-effort about minimising movement. Like Cassandra and CloudDS, it will keep track go all "pending segments" and the coordinator will forward writes to pending segments destinations if needed. 
+See also  https://billo.gitbooks.io/lfe-little-riak-book/content/ch4/5.html  
+Thanks to @justinsheehy and @tsantero for the insight.
+
+
+### Cassandra
+Cassandra does not have a notion of a transition plan, but it does keep track of pending segments, which are computed on every cluster node, and coordinators forwards write to them if needed. Because it doesn't support transition plans, you potentially lose a lot of benefits and the time to transition and resources required can be too great. It also relies to gossip dissemination time - but there doesn't appear to be any system in place that can verify dissemination success so arbitrary wait time is used instead.  
+Thanks to @rustyrazorblade for the insight.
