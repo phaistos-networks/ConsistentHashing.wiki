@@ -47,6 +47,8 @@ You need to need to consider an optimal, fair allocation plan for the transfers.
 1. opportunities for generating the data to stream for multiple transfers from the same replica (see earlier). If segments (10, 20] and (80, 85] are to be transferred and, both can be provided by the same replica, maybe you should ask that one replica to handle both so that it will scan its rows just once and generate those two files in a single pass. 
 2. You should consider physical distance of source replicas from destinations. If a segment (10, 20] can be provided by both node  A and node B, but node B is on the same data centre or rack as the source, then node B should provide the content, not node A.
 3. You should consider the load of the replicas and fairly distribute transfers among them. If a source node is too busy, maybe another node can serve the content instead.
+4. You may want to place a configurable maximum on total amount being transferred for this purpose at any given moment both per-node, and overall, in order to not overload the cluster administratively. (via @justinsheehy)
+
 
 When a node becomes aware of the active transition plan, if it’s going to coordinate a WRITE operation, it should check if there is an active plan. If there is one, it should check if the token of the row matches any of the plan operations, and if so, it should forward the write to the destination (as well). This is so that when the streaming operation is complete, the nodes will already be up to date(this is a trivial for idempotent operations, e.g LLW semantics, but may require more effort for different designs).
 
@@ -58,6 +60,7 @@ You are done.
 ### Considerations
 1. You should only allow for a single active plan at a time. You may want to queue plans to be executed after the current plan is complete. This is consistent with Riak’s semantics
 2. Instead of disseminating the project plan from the node that coordinates the transition, you can instead rely on cluster nodes to also compute the plan themselves (which is what Cassandra does), as a reaction to gossip messages. This is not optimal though.
+3. It is also worth it to have mechanisms you can invoke when you can't reach all nodes but still need to take action (Riak calls these "force-replace" and "force-remove"). via @justinsheehy
 
 
 ## Some implementations specifics
@@ -74,6 +77,7 @@ Thanks to @rustyrazorblade for the insight.
 
 ## Ideas and strategies
 This [Cassandra JIRA](https://issues.apache.org/jira/browse/CASSANDRA-8494) by @rustyrazorblade describes a potential problem with large nodes, and proposes a clever and pragmatic solution to it.
+
 
 -- 
 
