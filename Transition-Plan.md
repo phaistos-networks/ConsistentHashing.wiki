@@ -82,3 +82,7 @@ This [Cassandra JIRA](https://issues.apache.org/jira/browse/CASSANDRA-8494) by @
 -- 
 
 Building a transition plan with this library is trivial. You only need to use the [`Ring::transition()` method](https://github.com/phaistos-networks/ConsistentHashing/blob/master/consistent_hashing.h).
+
+
+### Links
+- [Riak Cluster Administration Commands](http://docs.basho.com/riak/kv/2.1.4/using/admin/commands/)
